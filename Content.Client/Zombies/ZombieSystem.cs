@@ -1,7 +1,5 @@
 using System.Linq;
 using Content.Shared.Body;
-using Content.Shared.Ghost;
-using Content.Shared.StatusIcon;
 using Content.Shared.StatusIcon.Components;
 using Content.Shared.Zombies;
 using Robust.Client.GameObjects;
@@ -18,7 +16,6 @@ public sealed class ZombieSystem : SharedZombieSystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<ZombieComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<ZombieComponent, GetStatusIconsEvent>(GetZombieIcon);
         SubscribeLocalEvent<InitialInfectedComponent, GetStatusIconsEvent>(GetInitialInfectedIcon);
     }
@@ -38,17 +35,19 @@ public sealed class ZombieSystem : SharedZombieSystem
         args.StatusIcons.Add(iconPrototype);
     }
 
-    private void OnStartup(EntityUid uid, ZombieComponent component, ComponentStartup args)
+    protected override void OnZombieStartup(Entity<ZombieComponent> ent, ref ComponentStartup args)
     {
-        if (HasComp<VisualBodyComponent>(uid))
+        base.OnZombieStartup(ent, ref args);
+
+        if (HasComp<VisualBodyComponent>(ent))
             return;
 
-        if (!TryComp<SpriteComponent>(uid, out var sprite))
+        if (!TryComp<SpriteComponent>(ent, out var sprite))
             return;
 
         for (var i = 0; i < sprite.AllLayers.Count(); i++)
         {
-            _sprite.LayerSetColor((uid, sprite), i, component.SkinColor);
+            _sprite.LayerSetColor((ent, sprite), i, ent.Comp.SkinColor);
         }
     }
 }
