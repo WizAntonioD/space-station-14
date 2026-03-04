@@ -30430,7 +30430,7 @@ entities:
     - type: Transform
       pos: 74.5,43.5
       parent: 13329
-- proto: BlockGameArcade
+- proto: KudzuCrushArcade
   entities:
   - uid: 1076
     components:

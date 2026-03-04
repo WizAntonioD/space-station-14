@@ -39827,7 +39827,7 @@ entities:
     - type: Transform
       pos: 64.5,11.5
       parent: 2
-- proto: BlockGameArcade
+- proto: KudzuCrushArcade
   entities:
   - uid: 19106
     components:
@@ -153624,7 +153624,7 @@ entities:
       content: >-
         To:    Mom
 
-        From:  Elian Voss, 
+        From:  Elian Voss,
                      Power Systems Maintenance Tech – Oasis Station
         Subject: Before I Go Under
 
